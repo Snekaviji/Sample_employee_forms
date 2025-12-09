@@ -1,0 +1,86 @@
+<div class="card">
+
+  <div class="header">
+    <h2>Employee List</h2>
+    <div class="actions">
+      <input
+        type="text"
+        pInputText
+        placeholder="Search Employee"
+        [(ngModel)]="searchValue"
+        (input)="search()"
+      />
+
+      <button pButton icon="pi pi-plus" label="Add Employee"
+        style="margin-left:10px" (click)="openAdd()"></button>
+    </div>
+  </div>
+
+  <p-table [value]="pagedEmployees" class="p-datatable-sm">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Emp ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Location</th>
+        <th style="width:110px; text-align:center;">Action</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>{{ row.empId }}</td>
+        <td>{{ row.name }}</td>
+        <td>{{ row.role }}</td>
+        <td>{{ row.location }}</td>
+        <td class="action-col">
+          <button pButton icon="pi pi-pencil"
+            class="p-button-text p-button-sm"
+            (click)="openEdit(row)">
+          </button>
+
+          <button pButton icon="pi pi-trash"
+            class="p-button-danger p-button-text p-button-sm"
+            (click)="delete(row.id)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <div class="pagination">
+    <button pButton label="Prev" (click)="prevPage()" [disabled]="currentPage===1"></button>
+    <span>Page {{currentPage}} of {{totalPages}}</span>
+    <button pButton label="Next" (click)="nextPage()" [disabled]="currentPage===totalPages"></button>
+  </div>
+
+</div>
+
+<p-dialog [(visible)]="dialogVisible" [modal]="true"
+  [style]="{width:'350px'}"
+  header="{{isEdit ? 'Edit Employee' : 'Add Employee'}}">
+
+  <div class="p-fluid">
+    <div class="p-field">
+      <label>Emp ID</label>
+      <input pInputText [(ngModel)]="empData.empId">
+    </div>
+
+    <div class="p-field">
+      <label>Name</label>
+      <input pInputText [(ngModel)]="empData.name">
+    </div>
+
+    <div class="p-field">
+      <label>Role</label>
+      <input pInputText [(ngModel)]="empData.role">
+    </div>
+
+    <div class="p-field">
+      <label>Location</label>
+      <input pInputText [(ngModel)]="empData.location">
+    </div>
+    <button pButton label="Save" (click)="save()"></button>
+    <button pButton label="Clear" class="p-button-secondary" (click)="openAdd()"></button>
+  </div>
+</p-dialog>

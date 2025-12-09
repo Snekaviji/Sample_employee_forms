@@ -1,0 +1,37 @@
+<div class="login-wrapper">
+  <p-card class="login-card">
+
+    <h2 class="title">Login</h2>
+
+    <div *ngIf="error" class="error-box">{{ error }}</div>
+
+    <div class="field">
+      <label>Username</label>
+      <input
+        pInputText
+        [(ngModel)]="username"
+        type="text"
+        class="input-field"
+      />
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <p-password
+        [(ngModel)]="password"
+        [toggleMask]="false"
+      ></p-password>
+    </div>
+
+    <button
+      pButton
+      label="Login"
+      class="login-btn"
+      (click)="submit()"
+    ></button>
+
+    <p class="demo-text">
+      Demo: <b>admin / admin123</b>
+    </p>
+  </p-card>
+</div>
